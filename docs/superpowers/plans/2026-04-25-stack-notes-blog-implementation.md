@@ -32,7 +32,7 @@ Create the following project structure inside `/Users/macbook/gitRepos/my-blog`:
 - `src/pages/index.astro`: poster-like homepage.
 - `src/pages/archive.astro`: article archive/index.
 - `src/pages/about.astro`: about page for tsunami and STACK NOTES.
-- `src/pages/posts/[id].astro`: dynamic article route.
+- `src/pages/posts/[id].astro`: dynamic article route. Content files stay flat, so `id` is always one URL segment.
 - `src/styles/global.css`: visual system, responsive layout, Markdown styling.
 - `scripts/check-site.mjs`: post-build smoke check for required output files and links.
 
@@ -177,7 +177,7 @@ import { glob } from "astro/loaders";
 import { z } from "astro/zod";
 
 const posts = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/posts" }),
+  loader: glob({ pattern: "*.md", base: "./src/content/posts" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -191,7 +191,7 @@ const posts = defineCollection({
 });
 
 const digests = defineCollection({
-  loader: glob({ pattern: "**/*.md", base: "./src/content/digests" }),
+  loader: glob({ pattern: "*.md", base: "./src/content/digests" }),
   schema: z.object({
     title: z.string(),
     description: z.string(),
@@ -827,7 +827,7 @@ const { post } = Astro.props;
   <div class="card-meta">
     <span>{post.data.category}</span>
     <span>{post.data.pubDate.toLocaleDateString("en", { month: "short", day: "numeric" })}</span>
-    {post.data.rating && <span>★ {post.data.rating.toFixed(1)}</span>}
+    {post.data.rating !== undefined && <span>★ {post.data.rating.toFixed(1)}</span>}
   </div>
 </article>
 
@@ -884,7 +884,7 @@ const content = (
     <p class="description">{digest.data.description}</p>
     <div class="card-meta">
       {digest.data.source && <span>{digest.data.source}</span>}
-      {digest.data.rating && <span>★ {digest.data.rating.toFixed(1)}</span>}
+      {digest.data.rating !== undefined && <span>★ {digest.data.rating.toFixed(1)}</span>}
     </div>
   </>
 );

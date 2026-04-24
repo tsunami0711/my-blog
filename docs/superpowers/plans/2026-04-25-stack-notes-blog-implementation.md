@@ -1042,7 +1042,7 @@ const { post } = Astro.props;
         <p class="description">{post.data.description}</p>
         <div class="tag-row">
           {post.data.tags.map((tag) => <span>{tag}</span>)}
-          {post.data.rating && <span>★ {post.data.rating.toFixed(1)}</span>}
+          {post.data.rating !== undefined && <span>★ {post.data.rating.toFixed(1)}</span>}
         </div>
       </header>
       <div class="prose">

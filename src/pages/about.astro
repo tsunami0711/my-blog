@@ -1,0 +1,79 @@
+---
+import Footer from "../components/Footer.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+---
+
+<BaseLayout title="关于 tsunami" description="关于 tsunami 和 STACK NOTES">
+  <SiteHeader />
+  <main class="content-page about">
+    <header>
+      <p class="eyebrow">ABOUT</p>
+      <h1>关于 tsunami</h1>
+      <p class="lead">STACK NOTES 是 tsunami 的个人技术笔记刊物，记录编程、系统、工具链、项目复盘和持续学习。</p>
+    </header>
+
+    <section>
+      <h2>写什么</h2>
+      <p>这里会放原创技术文章，也会在首页保留少量 Dev Digest，用来收集近期值得记录的工具、问题和观察。</p>
+    </section>
+
+    <section>
+      <h2>为什么是 STACK NOTES</h2>
+      <p>名字强调堆叠起来的知识、工程经验和调试现场。它不是一份必须每日更新的日报，而是一份可以长期维护的个人技术索引。</p>
+    </section>
+
+    <section>
+      <h2>链接</h2>
+      <p>后续可以在这里放 GitHub、邮箱或社交主页。首版先保留为简洁的个人介绍。</p>
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  header {
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--blue);
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--blue);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+  }
+
+  h1 {
+    margin: 10px 0;
+    color: var(--navy);
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    line-height: 1;
+  }
+
+  .lead {
+    color: #344977;
+    font-size: 1.1rem;
+    line-height: 1.8;
+  }
+
+  section {
+    margin-top: 28px;
+    padding: 20px;
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+
+  h2 {
+    margin: 0 0 10px;
+    color: var(--navy);
+  }
+
+  section p {
+    margin: 0;
+    color: #344977;
+    line-height: 1.8;
+  }
+</style>

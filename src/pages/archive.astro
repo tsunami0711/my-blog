@@ -1,0 +1,108 @@
+---
+import { getCollection } from "astro:content";
+
+import Footer from "../components/Footer.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import BaseLayout from "../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("posts"))
+  .filter((post) => !post.data.draft)
+  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+---
+
+<BaseLayout title="文章归档" description="STACK NOTES 的原创技术文章归档">
+  <SiteHeader />
+  <main class="content-page archive">
+    <header class="archive-hero">
+      <p class="eyebrow">ARCHIVE</p>
+      <h1>文章归档</h1>
+      <p>按时间整理 tsunami 的编程、系统与工具链技术笔记。</p>
+    </header>
+    <section class="archive-list">
+      {
+        posts.map((post) => (
+          <article>
+            <time datetime={post.data.pubDate.toISOString()}>
+              {post.data.pubDate.toLocaleDateString("zh-CN")}
+            </time>
+            <div>
+              <h2>
+                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+              </h2>
+              <p>{post.data.description}</p>
+              <span>{post.data.category}</span>
+            </div>
+          </article>
+        ))
+      }
+    </section>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .archive-hero {
+    padding-bottom: 20px;
+    border-bottom: 2px solid var(--blue);
+  }
+
+  .eyebrow {
+    margin: 0;
+    color: var(--blue);
+    font-weight: 900;
+    letter-spacing: 0.14em;
+  }
+
+  h1 {
+    margin: 10px 0;
+    color: var(--navy);
+    font-size: clamp(2.4rem, 7vw, 4.4rem);
+    line-height: 1;
+  }
+
+  .archive-hero p {
+    color: #344977;
+    line-height: 1.7;
+  }
+
+  .archive-list {
+    display: grid;
+    gap: 16px;
+    margin-top: 24px;
+  }
+
+  article {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 18px;
+    padding: 18px;
+    border-left: 4px solid var(--blue);
+    border-radius: 12px;
+    background: var(--paper);
+    box-shadow: var(--shadow);
+  }
+
+  time,
+  span {
+    color: var(--muted);
+    font-size: 0.86rem;
+    font-style: italic;
+  }
+
+  h2 {
+    margin: 0;
+    color: var(--navy);
+  }
+
+  article p {
+    margin: 8px 0 10px;
+    color: #344977;
+    line-height: 1.65;
+  }
+
+  @media (max-width: 560px) {
+    article {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

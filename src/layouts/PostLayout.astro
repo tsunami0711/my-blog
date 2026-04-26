@@ -1,0 +1,128 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+import Footer from "../components/Footer.astro";
+import SiteHeader from "../components/SiteHeader.astro";
+import BaseLayout from "./BaseLayout.astro";
+
+interface Props {
+  post: CollectionEntry<"posts">;
+}
+
+const { post } = Astro.props;
+const date = post.data.pubDate.toLocaleDateString("zh-CN", {
+  year: "numeric",
+  month: "long",
+  day: "numeric",
+});
+---
+
+<BaseLayout title={post.data.title} description={post.data.description}>
+  <SiteHeader />
+  <main class="content-page">
+    <article class="post">
+      <header class="post-header">
+        <p class="meta">{post.data.category} · {date}</p>
+        <h1>{post.data.title}</h1>
+        <p class="description">{post.data.description}</p>
+        {
+          post.data.tags.length > 0 && (
+            <ul class="tags" aria-label="文章标签">
+              {post.data.tags.map((tag) => (
+                <li>{tag}</li>
+              ))}
+            </ul>
+          )
+        }
+        {post.data.rating !== undefined && <p class="rating">{post.data.rating.toFixed(1)} / 10</p>}
+      </header>
+
+      <div class="prose">
+        <slot />
+      </div>
+
+      <a class="back-link" href="/archive/">返回文章归档</a>
+    </article>
+  </main>
+  <Footer />
+</BaseLayout>
+
+<style>
+  .post {
+    padding: clamp(22px, 4vw, 42px);
+    border: 1px solid var(--line);
+    border-radius: calc(var(--radius) + 8px);
+    background: rgba(255, 255, 255, 0.94);
+    box-shadow: var(--shadow);
+  }
+
+  .post-header {
+    padding-bottom: 26px;
+    border-bottom: 3px double var(--blue);
+  }
+
+  .meta {
+    margin: 0;
+    color: var(--blue);
+    font-weight: 900;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  h1 {
+    margin: 14px 0 0;
+    color: var(--navy);
+    font-size: clamp(2.1rem, 7vw, 4.5rem);
+    line-height: 1.02;
+    letter-spacing: -0.06em;
+    text-wrap: balance;
+  }
+
+  .description {
+    max-width: 680px;
+    margin: 18px 0 0;
+    font-size: clamp(1.05rem, 2vw, 1.22rem);
+    line-height: 1.8;
+  }
+
+  .tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 0;
+    margin: 20px 0 0;
+    list-style: none;
+  }
+
+  .tags li,
+  .rating {
+    padding: 6px 10px;
+    border: 1px solid rgba(17, 100, 232, 0.28);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--blue-deep);
+    font-size: 0.84rem;
+    font-weight: 900;
+  }
+
+  .rating {
+    display: inline-block;
+    margin: 16px 0 0;
+  }
+
+  .prose {
+    margin-top: 30px;
+  }
+
+  .back-link {
+    display: inline-flex;
+    margin-top: 34px;
+    font-weight: 900;
+  }
+
+  @media (max-width: 560px) {
+    .post {
+      padding: 18px 14px;
+    }
+  }
+</style>

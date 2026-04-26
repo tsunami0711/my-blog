@@ -8,6 +8,16 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 const posts = (await getCollection("posts"))
   .filter((post) => !post.data.draft)
   .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+
+const groupedPosts = posts.reduce(
+  (groups, post) => {
+    const year = String(post.data.pubDate.getFullYear());
+    groups[year] ??= [];
+    groups[year].push(post);
+    return groups;
+  },
+  {} as Record<string, typeof posts>,
+);
 ---
 
 <BaseLayout title="文章归档" description="STACK NOTES 的原创技术文章归档">
@@ -18,21 +28,33 @@ const posts = (await getCollection("posts"))
       <h1>文章归档</h1>
       <p>按时间整理 tsunami 的编程、系统与工具链技术笔记。</p>
     </header>
-    <section class="archive-list">
+    <section class="archive-list" aria-label="按年份整理的文章">
       {
-        posts.map((post) => (
-          <article>
-            <time datetime={post.data.pubDate.toISOString()}>
-              {post.data.pubDate.toLocaleDateString("zh-CN")}
-            </time>
-            <div>
-              <h2>
-                <a href={`/posts/${post.id}/`}>{post.data.title}</a>
-              </h2>
-              <p>{post.data.description}</p>
-              <span>{post.data.category}</span>
+        Object.entries(groupedPosts).map(([year, yearPosts]) => (
+          <section class="year-group" aria-labelledby={`year-${year}`}>
+            <h2 id={`year-${year}`}>{year}</h2>
+            <div class="year-posts">
+              {yearPosts.map((post) => (
+                <article>
+                  <time datetime={post.data.pubDate.toISOString()}>
+                    {post.data.pubDate.toLocaleDateString("zh-CN")}
+                  </time>
+                  <div>
+                    <h3>
+                      <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                    </h3>
+                    <p>{post.data.description}</p>
+                    <div class="taxonomy">
+                      <span class="category">{post.data.category}</span>
+                      {post.data.tags.map((tag) => (
+                        <span>{tag}</span>
+                      ))}
+                    </div>
+                  </div>
+                </article>
+              ))}
             </div>
-          </article>
+          </section>
         ))
       }
     </section>
@@ -67,8 +89,35 @@ const posts = (await getCollection("posts"))
 
   .archive-list {
     display: grid;
-    gap: 16px;
+    gap: 28px;
     margin-top: 24px;
+  }
+
+  .year-group {
+    display: grid;
+    gap: 14px;
+  }
+
+  .year-group > h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    color: var(--blue);
+    font-size: 1.45rem;
+    letter-spacing: 0.08em;
+  }
+
+  .year-group > h2::after {
+    content: "";
+    height: 2px;
+    flex: 1;
+    background: var(--blue);
+  }
+
+  .year-posts {
+    display: grid;
+    gap: 16px;
   }
 
   article {
@@ -89,15 +138,39 @@ const posts = (await getCollection("posts"))
     font-style: italic;
   }
 
-  h2 {
+  h3 {
     margin: 0;
     color: var(--navy);
+    font-size: 1.3rem;
   }
 
   article p {
     margin: 8px 0 10px;
     color: #344977;
     line-height: 1.65;
+  }
+
+  .taxonomy {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .taxonomy span {
+    padding: 4px 9px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--blue-deep);
+    font-size: 0.78rem;
+    font-style: normal;
+    font-weight: 800;
+  }
+
+  .taxonomy .category {
+    border-color: rgba(17, 100, 232, 0.4);
+    background: var(--blue);
+    color: white;
   }
 
   @media (max-width: 560px) {

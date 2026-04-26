@@ -1,8 +1,13 @@
 ---
+interface Props {
+  date: Date;
+}
+
+const { date } = Astro.props;
 const displayDate = new Intl.DateTimeFormat("zh-CN", {
   dateStyle: "full",
   timeZone: "Asia/Shanghai",
-}).format(new Date());
+}).format(date);
 ---
 
 <header class="masthead" aria-labelledby="site-title">

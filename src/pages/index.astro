@@ -17,11 +17,12 @@ const digests = (await getCollection("digests")).sort(
 );
 const featured = posts.find((post) => post.data.featured) ?? posts[0];
 const articleCards = featured ? posts.filter((post) => post.id !== featured.id) : posts;
+const issueDate = featured?.data.pubDate ?? posts[0]?.data.pubDate ?? new Date("2026-04-25");
 ---
 
 <BaseLayout title="STACK NOTES" description="编程、系统与工具链的技术笔记">
   <main class="page-shell journal-frame">
-    <Masthead />
+    <Masthead date={issueDate} />
 
     {featured && <FeaturedCard post={featured} />}
 

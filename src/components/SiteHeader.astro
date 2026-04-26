@@ -1,0 +1,46 @@
+---
+---
+
+<header class="site-header">
+  <a class="brand" href="/">STACK NOTES</a>
+  <nav aria-label="主导航">
+    <a href="/">首页</a>
+    <a href="/archive/">文章归档</a>
+    <a href="/about/">关于 tsunami</a>
+  </nav>
+</header>
+
+<style>
+  .site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    width: min(100% - 32px, 1120px);
+    margin: 18px auto 0;
+    padding: 14px 0;
+    border-bottom: 2px solid var(--blue);
+    color: var(--blue-deep);
+    font-weight: 900;
+  }
+
+  .brand {
+    font-family: Georgia, "Times New Roman", serif;
+    letter-spacing: 0.08em;
+  }
+
+  nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px;
+    font-size: 0.92rem;
+  }
+
+  @media (max-width: 560px) {
+    .site-header {
+      align-items: flex-start;
+      flex-direction: column;
+      width: min(100% - 22px, 1120px);
+    }
+  }
+</style>

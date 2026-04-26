@@ -1,10 +1,39 @@
 ---
+import { getCollection } from "astro:content";
+
+import ArticleCard from "../components/ArticleCard.astro";
+import DigestCard from "../components/DigestCard.astro";
+import FeaturedCard from "../components/FeaturedCard.astro";
+import Footer from "../components/Footer.astro";
+import Masthead from "../components/Masthead.astro";
+import SectionDivider from "../components/SectionDivider.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+
+const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const digests = (await getCollection("digests")).sort(
+  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
+);
+const featured = posts.find((post) => post.data.featured) ?? posts[0];
+const articleCards = featured ? posts.filter((post) => post.id !== featured.id) : posts;
 ---
 
-<BaseLayout>
+<BaseLayout title="STACK NOTES" description="编程、系统与工具链的技术笔记">
   <main class="page-shell journal-frame">
-    <h1>STACK NOTES</h1>
-    <p>by tsunami · 编程、系统与工具链的技术笔记</p>
+    <Masthead />
+
+    {featured && <FeaturedCard post={featured} />}
+
+    <SectionDivider label="ARTICLES" />
+    <section class="card-grid" aria-label="原创文章">
+      {articleCards.map((post) => <ArticleCard post={post} />)}
+    </section>
+
+    <SectionDivider label="DEV DIGEST" />
+    <section class="card-grid" aria-label="开发摘要">
+      {digests.map((digest) => <DigestCard digest={digest} />)}
+    </section>
   </main>
+  <Footer />
 </BaseLayout>

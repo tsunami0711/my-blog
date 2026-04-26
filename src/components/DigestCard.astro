@@ -1,0 +1,89 @@
+---
+import type { CollectionEntry } from "astro:content";
+
+interface Props {
+  digest: CollectionEntry<"digests">;
+}
+
+const { digest } = Astro.props;
+const source = digest.data.source ?? "STACK NOTES";
+---
+
+{
+  digest.data.url ? (
+    <a class="digest-card linked" href={digest.data.url} target="_blank" rel="noreferrer">
+      <span class="category">{digest.data.category}</span>
+      <strong>{digest.data.title}</strong>
+      <span class="description">{digest.data.description}</span>
+      <span class="meta">
+        <span>{source}</span>
+        {digest.data.rating !== undefined && <span>{digest.data.rating.toFixed(1)} / 10</span>}
+      </span>
+    </a>
+  ) : (
+    <article class="digest-card">
+      <p class="category">{digest.data.category}</p>
+      <h3>{digest.data.title}</h3>
+      <p class="description">{digest.data.description}</p>
+      <p class="meta">
+        <span>{source}</span>
+        {digest.data.rating !== undefined && <span>{digest.data.rating.toFixed(1)} / 10</span>}
+      </p>
+    </article>
+  )
+}
+
+<style>
+  .digest-card {
+    display: block;
+    min-height: 100%;
+    padding: 18px;
+    border: 1px solid rgba(17, 100, 232, 0.2);
+    border-left: 5px solid var(--blue);
+    border-radius: var(--radius);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.94), rgba(237, 246, 255, 0.72));
+    color: var(--ink);
+    text-decoration: none;
+  }
+
+  .linked:hover {
+    border-color: var(--blue);
+    box-shadow: 0 10px 24px rgba(17, 100, 232, 0.11);
+    transform: translateY(-2px);
+  }
+
+  .category {
+    display: block;
+    margin: 0 0 10px;
+    color: var(--blue);
+    font-size: 0.74rem;
+    font-weight: 900;
+    letter-spacing: 0.16em;
+  }
+
+  h3,
+  strong {
+    display: block;
+    margin: 0;
+    color: var(--navy);
+    font-size: 1.05rem;
+    line-height: 1.35;
+  }
+
+  .description {
+    display: block;
+    margin: 10px 0 0;
+    line-height: 1.7;
+  }
+
+  .meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: space-between;
+    margin: 16px 0 0;
+    color: var(--muted);
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+</style>

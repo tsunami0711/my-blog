@@ -1,0 +1,58 @@
+---
+interface Props {
+  label: string;
+}
+
+const { label } = Astro.props;
+---
+
+<section class="section-divider" aria-label={label}>
+  <div class="line"></div>
+  <span class="diamond" aria-hidden="true"></span>
+  <h2>{label}</h2>
+  <span class="diamond" aria-hidden="true"></span>
+  <div class="line"></div>
+</section>
+
+<style>
+  .section-divider {
+    display: grid;
+    grid-template-columns: 1fr auto auto auto 1fr;
+    align-items: center;
+    gap: clamp(10px, 2vw, 18px);
+    margin: clamp(34px, 6vw, 58px) 0 clamp(18px, 3vw, 24px);
+    color: var(--blue-deep);
+  }
+
+  .line {
+    height: 5px;
+    border-top: 2px solid var(--blue);
+    border-bottom: 2px solid var(--blue);
+  }
+
+  .diamond {
+    width: 9px;
+    height: 9px;
+    background: var(--blue);
+    transform: rotate(45deg);
+  }
+
+  h2 {
+    margin: 0;
+    font-size: clamp(1.05rem, 2.5vw, 1.45rem);
+    font-weight: 900;
+    letter-spacing: 0.2em;
+    text-align: center;
+  }
+
+  @media (max-width: 560px) {
+    .section-divider {
+      grid-template-columns: 1fr auto 1fr;
+    }
+
+    .section-divider .diamond:first-of-type,
+    .section-divider .diamond:last-of-type {
+      display: none;
+    }
+  }
+</style>

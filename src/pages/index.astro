@@ -25,15 +25,27 @@ const articleCards = featured ? posts.filter((post) => post.id !== featured.id) 
 
     {featured && <FeaturedCard post={featured} />}
 
-    <SectionDivider label="ARTICLES" />
-    <section class="card-grid" aria-label="原创文章">
-      {articleCards.map((post) => <ArticleCard post={post} />)}
-    </section>
+    {
+      articleCards.length > 0 && (
+        <>
+          <SectionDivider label="ARTICLES" />
+          <section class="card-grid" aria-label="原创文章">
+            {articleCards.map((post) => <ArticleCard post={post} />)}
+          </section>
+        </>
+      )
+    }
 
-    <SectionDivider label="DEV DIGEST" />
-    <section class="card-grid" aria-label="开发摘要">
-      {digests.map((digest) => <DigestCard digest={digest} />)}
-    </section>
+    {
+      digests.length > 0 && (
+        <>
+          <SectionDivider label="DEV DIGEST" />
+          <section class="card-grid" aria-label="开发摘要">
+            {digests.map((digest) => <DigestCard digest={digest} />)}
+          </section>
+        </>
+      )
+    }
   </main>
   <Footer />
 </BaseLayout>

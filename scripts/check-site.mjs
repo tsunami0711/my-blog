@@ -11,8 +11,10 @@ for (const file of requiredStaticFiles) {
   await access(file);
 }
 
-const postDirectories = await readdir("dist/posts");
-const postHtmlFiles = postDirectories.map((directory) => `dist/posts/${directory}/index.html`);
+const postDirectories = await readdir("dist/posts", { withFileTypes: true });
+const postHtmlFiles = postDirectories
+  .filter((entry) => entry.isDirectory())
+  .map((directory) => `dist/posts/${directory.name}/index.html`);
 
 if (postHtmlFiles.length < 3) {
   throw new Error(`Expected at least 3 generated posts, found ${postHtmlFiles.length}.`);

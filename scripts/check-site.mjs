@@ -1,15 +1,24 @@
-import { access, readFile } from "node:fs/promises";
+import { access, readdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
-const requiredFiles = [
+const requiredStaticFiles = [
   "dist/index.html",
   "dist/archive/index.html",
   "dist/about/index.html",
-  "dist/posts/building-an-astro-tech-blog/index.html",
-  "dist/posts/java-stream-debugging-notes/index.html",
 ];
 
-for (const file of requiredFiles) {
+for (const file of requiredStaticFiles) {
+  await access(file);
+}
+
+const postDirectories = await readdir("dist/posts");
+const postHtmlFiles = postDirectories.map((directory) => `dist/posts/${directory}/index.html`);
+
+if (postHtmlFiles.length < 3) {
+  throw new Error(`Expected at least 3 generated posts, found ${postHtmlFiles.length}.`);
+}
+
+for (const file of postHtmlFiles) {
   await access(file);
 }
 
@@ -28,7 +37,11 @@ if (!archive.includes("文章归档")) {
   throw new Error("Archive page is missing its Chinese heading.");
 }
 
-const htmlFiles = [...requiredFiles];
+if (!archive.includes("为什么我要做 STACK NOTES")) {
+  throw new Error("Archive page is missing the starter intro post.");
+}
+
+const htmlFiles = [...requiredStaticFiles, ...postHtmlFiles];
 const localUrlPattern = /\b(?:href|src)="([^"]+)"/g;
 
 function isIgnoredUrl(url) {

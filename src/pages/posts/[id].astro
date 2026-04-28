@@ -1,19 +1,23 @@
 ---
 import { getCollection, render } from "astro:content";
 import PostLayout from "../../layouts/PostLayout.astro";
+import { getAdjacentPosts, isPublishedPost } from "../../lib/posts";
+import { getVisibleTocItems } from "../../lib/toc";
 
 export async function getStaticPaths() {
-  const posts = await getCollection("posts", ({ data }) => !data.draft);
+  const posts = (await getCollection("posts")).filter(isPublishedPost);
   return posts.map((post) => ({
     params: { id: post.id },
-    props: { post },
+    props: { post, posts },
   }));
 }
 
-const { post } = Astro.props;
-const { Content } = await render(post);
+const { post, posts } = Astro.props;
+const { Content, headings } = await render(post);
+const { previousPost, nextPost } = getAdjacentPosts(posts, post.id);
+const tocItems = getVisibleTocItems(headings);
 ---
 
-<PostLayout post={post}>
+<PostLayout post={post} previousPost={previousPost} nextPost={nextPost} tocItems={tocItems}>
   <Content />
 </PostLayout>

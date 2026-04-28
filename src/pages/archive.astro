@@ -4,10 +4,9 @@ import { getCollection } from "astro:content";
 import Footer from "../components/Footer.astro";
 import SiteHeader from "../components/SiteHeader.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getPostUrl, isPublishedPost, sortPostsByDate } from "../lib/posts";
 
-const posts = (await getCollection("posts"))
-  .filter((post) => !post.data.draft)
-  .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf());
+const posts = sortPostsByDate((await getCollection("posts")).filter(isPublishedPost));
 
 const groupedPosts = posts.reduce(
   (groups, post) => {
@@ -41,7 +40,7 @@ const groupedPosts = posts.reduce(
                   </time>
                   <div>
                     <h3>
-                      <a href={`/posts/${post.id}/`}>{post.data.title}</a>
+                      <a href={getPostUrl(post)}>{post.data.title}</a>
                     </h3>
                     <p>{post.data.description}</p>
                     <div class="taxonomy">

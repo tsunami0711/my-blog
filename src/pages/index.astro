@@ -8,15 +8,14 @@ import Footer from "../components/Footer.astro";
 import Masthead from "../components/Masthead.astro";
 import SectionDivider from "../components/SectionDivider.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
+import { getArticleCards, getFeaturedPost, isPublishedPost, sortPostsByDate } from "../lib/posts";
 
-const posts = (await getCollection("posts", ({ data }) => !data.draft)).sort(
-  (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
-);
+const posts = sortPostsByDate((await getCollection("posts")).filter(isPublishedPost));
 const digests = (await getCollection("digests")).sort(
   (a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf(),
 );
-const featured = posts.find((post) => post.data.featured) ?? posts[0];
-const articleCards = featured ? posts.filter((post) => post.id !== featured.id) : posts;
+const featured = getFeaturedPost(posts);
+const articleCards = getArticleCards(posts, featured);
 const issueDate = featured?.data.pubDate ?? posts[0]?.data.pubDate ?? new Date("2026-04-25");
 ---
 

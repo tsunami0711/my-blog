@@ -175,9 +175,10 @@ a:focus-visible {
 }
 
 .prose table {
+  display: block;
   width: 100%;
   border-collapse: collapse;
-  overflow: hidden;
+  overflow-x: auto;
   border: 1px solid var(--line);
   border-radius: 12px;
 }

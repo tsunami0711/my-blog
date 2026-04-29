@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="title desc">
+  <title id="title">STACK NOTES</title>
+  <desc id="desc">A blue and white social preview card for STACK NOTES by tsunami.</desc>
+  <rect width="1200" height="630" fill="#f7fbff"/>
+  <rect x="64" y="58" width="1072" height="10" fill="#1164e8"/>
+  <rect x="64" y="82" width="1072" height="4" fill="#1164e8" opacity=".6"/>
+  <g fill="none" stroke="#1164e8" stroke-width="2" opacity=".22">
+    <path d="M140 148h920M140 482h920"/>
+    <path d="M180 188h840M180 442h840"/>
+  </g>
+  <text x="600" y="282" text-anchor="middle" fill="#082b8c" font-family="Georgia, 'Times New Roman', serif" font-size="112" font-weight="700" letter-spacing="-5">STACK NOTES</text>
+  <text x="600" y="352" text-anchor="middle" fill="#1164e8" font-family="Georgia, 'Times New Roman', serif" font-size="34" font-weight="700" letter-spacing="6">BY TSUNAMI</text>
+  <text x="600" y="412" text-anchor="middle" fill="#30456e" font-family="Georgia, 'Times New Roman', serif" font-size="30">编程、系统与工具链的技术笔记</text>
+  <g fill="#1164e8">
+    <circle cx="348" cy="351" r="6"/>
+    <circle cx="852" cy="351" r="6"/>
+  </g>
+  <rect x="64" y="562" width="1072" height="8" fill="#1164e8"/>
+  <rect x="64" y="580" width="1072" height="4" fill="#1164e8" opacity=".6"/>
+</svg>

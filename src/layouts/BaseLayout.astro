@@ -1,25 +1,50 @@
 ---
 import "../styles/global.css";
+import { siteConfig } from "../site.config";
 
 interface Props {
   title?: string;
   description?: string;
+  type?: "website" | "article";
+  image?: string;
 }
 
 const {
-  title = "STACK NOTES",
-  description = "编程、系统与工具链的技术笔记",
+  title = siteConfig.name,
+  description = siteConfig.description,
+  type = "website",
+  image = siteConfig.socialImage,
 } = Astro.props;
-const pageTitle = title === "STACK NOTES" ? title : `${title} · STACK NOTES`;
+const siteUrl = Astro.site ?? siteConfig.url;
+const pageTitle = title === siteConfig.name ? title : `${title} · ${siteConfig.name}`;
+const canonicalUrl = new URL(Astro.url.pathname, siteUrl);
+const imageUrl = new URL(image, siteUrl);
+const rssUrl = new URL(siteConfig.rssPath, siteUrl);
 ---
 
 <!doctype html>
-<html lang="zh-CN">
+<html lang={siteConfig.language}>
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
+    <meta name="author" content={siteConfig.author} />
+    <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content={siteConfig.themeColor} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="alternate" type="application/rss+xml" title={`${siteConfig.name} RSS`} href={rssUrl} />
+    <meta property="og:title" content={pageTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={type} />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:site_name" content={siteConfig.name} />
+    <meta property="og:locale" content={siteConfig.locale} />
+    <meta property="og:image" content={imageUrl} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={pageTitle} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
   </head>
   <body>
     <slot />

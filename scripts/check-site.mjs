@@ -26,10 +26,24 @@ for (const file of postHtmlFiles) {
 
 const home = await readFile("dist/index.html", "utf8");
 const requiredHomeText = ["STACK NOTES", "ARTICLES", "DEV DIGEST", "by tsunami"];
+const requiredHomeMarkup = [
+  '<meta name="description" content="编程、系统与工具链的技术笔记">',
+  '<link rel="canonical" href="https://stack-notes.example.com/">',
+  '<meta property="og:site_name" content="STACK NOTES">',
+  '<meta property="og:locale" content="zh_CN">',
+  '<meta name="twitter:card" content="summary_large_image">',
+  '<link rel="alternate" type="application/rss+xml"',
+];
 
 for (const text of requiredHomeText) {
   if (!home.includes(text)) {
     throw new Error(`Missing expected homepage text: ${text}`);
+  }
+}
+
+for (const markup of requiredHomeMarkup) {
+  if (!home.includes(markup)) {
+    throw new Error(`Missing expected homepage markup: ${markup}`);
   }
 }
 

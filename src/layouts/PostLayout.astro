@@ -27,7 +27,7 @@ const updatedDate = post.data.updatedDate?.toLocaleDateString("zh-CN", {
 });
 ---
 
-<BaseLayout title={post.data.title} description={post.data.description}>
+<BaseLayout title={post.data.title} description={post.data.description} type="article">
   <SiteHeader />
   <main class="content-page">
     <article class="post">

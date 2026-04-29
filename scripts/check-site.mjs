@@ -5,6 +5,9 @@ const requiredStaticFiles = [
   "dist/index.html",
   "dist/archive/index.html",
   "dist/about/index.html",
+  "dist/rss.xml",
+  "dist/sitemap-index.xml",
+  "dist/sitemap-0.xml",
 ];
 
 for (const file of requiredStaticFiles) {
@@ -55,6 +58,29 @@ if (!archive.includes("文章归档")) {
 
 if (!archive.includes("为什么我要做 STACK NOTES")) {
   throw new Error("Archive page is missing the starter intro post.");
+}
+
+const rss = await readFile("dist/rss.xml", "utf8");
+const requiredRssText = [
+  "STACK NOTES",
+  "为什么我要做 STACK NOTES",
+  "https://stack-notes.example.com/posts/building-an-astro-tech-blog/",
+];
+
+for (const text of requiredRssText) {
+  if (!rss.includes(text)) {
+    throw new Error(`Missing expected RSS text: ${text}`);
+  }
+}
+
+const sitemap = await readFile("dist/sitemap-0.xml", "utf8");
+
+if (!sitemap.includes("https://stack-notes.example.com/")) {
+  throw new Error("Sitemap is missing the site homepage URL.");
+}
+
+if (!sitemap.includes("https://stack-notes.example.com/posts/")) {
+  throw new Error("Sitemap is missing post URLs.");
 }
 
 const htmlFiles = [...requiredStaticFiles, ...postHtmlFiles];

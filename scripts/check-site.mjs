@@ -1,6 +1,8 @@
 import { access, readdir, readFile } from "node:fs/promises";
 import { dirname, join } from "node:path";
 
+const siteUrl = (process.env.SITE_URL ?? "https://stack-notes.example.com").replace(/\/$/, "");
+
 const requiredStaticFiles = [
   "dist/index.html",
   "dist/archive/index.html",
@@ -31,7 +33,7 @@ const home = await readFile("dist/index.html", "utf8");
 const requiredHomeText = ["STACK NOTES", "ARTICLES", "DEV DIGEST", "by tsunami"];
 const requiredHomeMarkup = [
   '<meta name="description" content="编程、系统与工具链的技术笔记">',
-  '<link rel="canonical" href="https://stack-notes.example.com/">',
+  `<link rel="canonical" href="${siteUrl}/">`,
   '<meta property="og:site_name" content="STACK NOTES">',
   '<meta property="og:locale" content="zh_CN">',
   '<meta name="twitter:card" content="summary_large_image">',
@@ -64,7 +66,7 @@ const rss = await readFile("dist/rss.xml", "utf8");
 const requiredRssText = [
   "STACK NOTES",
   "为什么我要做 STACK NOTES",
-  "https://stack-notes.example.com/posts/building-an-astro-tech-blog/",
+  `${siteUrl}/posts/building-an-astro-tech-blog/`,
 ];
 
 for (const text of requiredRssText) {
@@ -75,11 +77,11 @@ for (const text of requiredRssText) {
 
 const sitemap = await readFile("dist/sitemap-0.xml", "utf8");
 
-if (!sitemap.includes("https://stack-notes.example.com/")) {
+if (!sitemap.includes(`${siteUrl}/`)) {
   throw new Error("Sitemap is missing the site homepage URL.");
 }
 
-if (!sitemap.includes("https://stack-notes.example.com/posts/")) {
+if (!sitemap.includes(`${siteUrl}/posts/`)) {
   throw new Error("Sitemap is missing post URLs.");
 }
 

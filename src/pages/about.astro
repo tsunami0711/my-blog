@@ -7,32 +7,78 @@ import BaseLayout from "../layouts/BaseLayout.astro";
 <BaseLayout title="关于 tsunami" description="关于 tsunami 和 STACK NOTES">
   <SiteHeader />
   <main class="content-page about">
-    <header>
+    <header class="about-hero">
       <p class="eyebrow">ABOUT</p>
       <h1>关于 tsunami</h1>
-      <p class="lead">STACK NOTES 是 tsunami 的个人技术笔记刊物，记录编程、系统、工具链、项目复盘和持续学习。</p>
+      <p class="lead">
+        STACK NOTES 是 tsunami 的个人技术笔记刊物，记录编程、系统、AI 工具链、调试现场和项目复盘。
+        它更像一张持续更新的工程地图：把踩过的坑、做过的取舍、正在形成的方法论留下来。
+      </p>
+      <div class="signal-row" aria-label="站点关键词">
+        <span>Chinese-first</span>
+        <span>Static-first</span>
+        <span>Engineering Notes</span>
+      </div>
     </header>
 
-    <section>
-      <h2>写什么</h2>
-      <p>这里会放原创技术文章，也会在首页保留少量 Dev Digest，用来收集近期值得记录的工具、问题和观察。</p>
+    <section class="manifesto">
+      <p class="section-kicker">WRITING POSITION</p>
+      <h2>写作坐标</h2>
+      <p>
+        我会优先写那些过一段时间仍然有复用价值的东西：一次调试背后的判断过程，一个工具链选择的真实代价，
+        一个项目从想法到落地的结构变化。这里不追逐每日热闹，更在意可回看、可索引、可迭代。
+      </p>
     </section>
 
-    <section>
-      <h2>为什么是 STACK NOTES</h2>
-      <p>名字强调堆叠起来的知识、工程经验和调试现场。它不是一份必须每日更新的日报，而是一份可以长期维护的个人技术索引。</p>
+    <section class="topic-grid" aria-label="主要写作方向">
+      <article>
+        <span>01</span>
+        <h2>工程记录</h2>
+        <p>记录代码结构、系统设计、性能判断和那些只有做过项目才会遇到的边角问题。</p>
+      </article>
+      <article>
+        <span>02</span>
+        <h2>AI 工具链</h2>
+        <p>观察 AI 编程工具如何进入真实工作流：哪里省力，哪里会制造幻觉，哪里需要人为把关。</p>
+      </article>
+      <article>
+        <span>03</span>
+        <h2>项目复盘</h2>
+        <p>把项目推进过程中的设计选择、失败路径和下一轮改进写下来，给未来的自己留线索。</p>
+      </article>
+      <article>
+        <span>04</span>
+        <h2>读书与思考</h2>
+        <p>整理技术阅读、产品观察和长期学习中的概念卡片，让零散输入逐渐形成体系。</p>
+      </article>
     </section>
 
-    <section>
-      <h2>链接</h2>
-      <p>后续可以在这里放 GitHub、邮箱或社交主页。首版先保留为简洁的个人介绍。</p>
+    <section class="contact-panel">
+      <div>
+        <p class="section-kicker">CONTACT</p>
+        <h2>联系 tsunami</h2>
+        <p>
+          如果你对文章里的工程问题、工具链实践或项目经验有共鸣，可以通过下面的入口找到我。
+          上线前请把这些安全占位链接替换成真实 GitHub、邮箱或社交主页。
+        </p>
+      </div>
+      <div class="contact-links" aria-label="联系方式">
+        <a href="https://github.com/yourname" rel="me">GitHub</a>
+        <a href="mailto:hello@example.com">Email</a>
+        <a href="/rss.xml">RSS</a>
+      </div>
     </section>
   </main>
   <Footer />
 </BaseLayout>
 
 <style>
-  header {
+  .about {
+    display: grid;
+    gap: 28px;
+  }
+
+  .about-hero {
     padding-bottom: 20px;
     border-bottom: 2px solid var(--blue);
   }
@@ -52,13 +98,36 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   .lead {
+    max-width: 760px;
     color: #344977;
     font-size: 1.1rem;
     line-height: 1.8;
   }
 
-  section {
-    margin-top: 28px;
+  .signal-row,
+  .contact-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 20px;
+  }
+
+  .signal-row span,
+  .contact-links a {
+    padding: 8px 12px;
+    border: 1px solid rgba(17, 100, 232, 0.28);
+    border-radius: 999px;
+    background: var(--surface);
+    color: var(--blue-deep);
+    font-size: 0.8rem;
+    font-weight: 900;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .manifesto,
+  .contact-panel,
+  .topic-grid article {
     padding: 20px;
     border-left: 4px solid var(--blue);
     border-radius: 12px;
@@ -66,14 +135,89 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     box-shadow: var(--shadow);
   }
 
+  .section-kicker {
+    margin: 0 0 8px;
+    color: var(--blue);
+    font-size: 0.78rem;
+    font-weight: 900;
+    letter-spacing: 0.14em;
+  }
+
   h2 {
     margin: 0 0 10px;
     color: var(--navy);
   }
 
-  section p {
+  .manifesto p,
+  .contact-panel p,
+  .topic-grid p {
     margin: 0;
     color: #344977;
     line-height: 1.8;
+  }
+
+  .topic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
+
+  .topic-grid article {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .topic-grid article::after {
+    position: absolute;
+    right: -20px;
+    bottom: -42px;
+    color: rgba(17, 100, 232, 0.08);
+    content: "NOTE";
+    font-size: 5rem;
+    font-weight: 900;
+    letter-spacing: -0.08em;
+  }
+
+  .topic-grid span {
+    display: inline-block;
+    margin-bottom: 12px;
+    color: var(--blue);
+    font-size: 0.82rem;
+    font-weight: 900;
+  }
+
+  .contact-panel {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 24px;
+    align-items: center;
+    border-left-color: var(--navy);
+    background: linear-gradient(135deg, rgba(232, 242, 255, 0.96), rgba(255, 255, 255, 0.94));
+  }
+
+  .contact-links {
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+
+  .contact-links a {
+    text-decoration: none;
+  }
+
+  .contact-links a:hover,
+  .contact-links a:focus-visible {
+    background: var(--blue);
+    color: white;
+  }
+
+  @media (max-width: 720px) {
+    .topic-grid,
+    .contact-panel {
+      grid-template-columns: 1fr;
+    }
+
+    .contact-links {
+      justify-content: flex-start;
+    }
   }
 </style>

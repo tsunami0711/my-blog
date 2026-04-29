@@ -53,6 +53,7 @@ for (const markup of requiredHomeMarkup) {
 }
 
 const archive = await readFile("dist/archive/index.html", "utf8");
+const about = await readFile("dist/about/index.html", "utf8");
 
 if (!archive.includes("文章归档")) {
   throw new Error("Archive page is missing its Chinese heading.");
@@ -60,6 +61,14 @@ if (!archive.includes("文章归档")) {
 
 if (!archive.includes("为什么我要做 STACK NOTES")) {
   throw new Error("Archive page is missing the starter intro post.");
+}
+
+const requiredAboutText = ["写作坐标", "工程记录", "AI 工具链", "项目复盘", "联系 tsunami"];
+
+for (const text of requiredAboutText) {
+  if (!about.includes(text)) {
+    throw new Error(`Missing expected about page text: ${text}`);
+  }
 }
 
 const rss = await readFile("dist/rss.xml", "utf8");
